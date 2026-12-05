@@ -36,6 +36,13 @@ export default function Chart({data, hourRange}:{data: ChartData[], hourRange: n
       min: 55,
       name: 'Temperature (ºF)'
     },
+    tooltip: {
+      show: true,
+      formatter: params => {
+        const { data } = params;
+        return `${data}`
+      }
+    },
     series: [{
       data: data.map(x => {
         const out = [x.time, x.tempF]
