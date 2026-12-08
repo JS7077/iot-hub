@@ -21,10 +21,28 @@ export default function Chart({data, hourRange}:{data: ChartData[], hourRange: n
       nameLocation: 'middle',
       nameTextStyle: {
         fontWeight: 'bold',
-        fontSize: 16
+        fontSize: 12
       },
       axisLabel: {
-        formatter: '{h}:{mm} {a}'
+        formatter: (value) => {
+          const date = new Date(value)
+          return date.toLocaleTimeString(
+            'en-US', 
+            date.getHours() === 0 ?
+            {
+              month: 'short',
+              day: 'numeric',
+              hour: 'numeric',
+              minute: '2-digit'
+            }
+            :
+            {
+              hour: 'numeric',
+              minute: '2-digit'
+            }
+          )
+        },
+        fontSize: 10
       },
       min: (value) => {
         return value.max - 1000 * 60 * 60 * hourRange
@@ -40,7 +58,7 @@ export default function Chart({data, hourRange}:{data: ChartData[], hourRange: n
       show: true,
       formatter: params => {
         const { data } = params;
-        return `${data}`
+        return `${data[1]}ºF (${fahrenheitToCelsius(data[1])}ºC) <br/> ${new Date(data[0]).toLocaleString('en-US',{})}`
       }
     },
     series: [{
@@ -53,4 +71,8 @@ export default function Chart({data, hourRange}:{data: ChartData[], hourRange: n
   };
 
   return <EChartsReact option={option} style={{ height: 400 }} />;
+}
+
+function fahrenheitToCelsius(temperature: number) {
+  return ((temperature - 32) * 5 / 9).toPrecision(3)
 }
