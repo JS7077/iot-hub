@@ -33,7 +33,7 @@ export default function Chart({data, hourRange}:{data: ChartData[], hourRange: n
     yAxis: {
       type: 'value',
       max: 85,
-      min: 55,
+      min: 50,
       name: 'Temperature (ºF)'
     },
     tooltip: {

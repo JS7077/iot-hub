@@ -9,7 +9,11 @@ function App() {
 
   useEffect(() => {
     async function getSensorData() {
-      const { data: result, error } = await supabase.from('sensor_readings').select().limit(500)
+      const { data: result, error } = await supabase
+        .from('sensor_readings')
+        .select()
+        .order('recorded_at', {ascending: false})
+        .limit(500)
       if (error) {
         console.error(error)
         return
